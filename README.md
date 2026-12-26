@@ -6,7 +6,7 @@
 
 <p align="center">Runs Nucleus and Lattice on Coolify.</p>
 
-The repository contains [Nucleus](https://github.com/CheatersUnited/Nucleus), [Lattice](https://github.com/CheatersUnited/Lattice) and [Hexolium](https://github.com/CheatersUnited/Hexolium) as submodules. Hexolium is not deployed, but both builds need it: Nucleus uses its cheat format and Lattice shows its included cheats.
+The repository contains [Nucleus](https://github.com/CheatersUnited/Nucleus), [Lattice](https://github.com/CheatersUnited/Lattice) and [Hexolium](https://github.com/CheatersUnited/Hexolium) as submodules. Hexolium is not deployed, but the build of Nucleus needs it for the cheat format.
 
 No container publishes a port. The Coolify proxy reaches Nucleus on port 8080 and Lattice on port 3000 inside the Docker network.
 

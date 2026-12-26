@@ -3,7 +3,6 @@ RUN npm install --global pnpm@10.33.2
 WORKDIR /source/Lattice
 COPY Lattice/package.json Lattice/pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile
-COPY Hexolium/cheats /source/Hexolium/cheats
 COPY Lattice ./
 RUN pnpm build
 
