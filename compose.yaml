@@ -1,13 +1,32 @@
 services:
+  database:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nucleus
+      POSTGRES_PASSWORD: ${SERVICE_PASSWORD_POSTGRES}
+      POSTGRES_DB: nucleus
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "--quiet", "--host", "127.0.0.1", "--username", "nucleus"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
   nucleus:
     build:
       context: .
       dockerfile: nucleus.Dockerfile
     restart: unless-stopped
+    depends_on:
+      database:
+        condition: service_healthy
     expose:
       - "8080"
     environment:
-      DATABASE_URL: ${DATABASE_URL:?}
+      DATABASE_URL: postgres://nucleus:${SERVICE_PASSWORD_POSTGRES}@database:5432/nucleus
       TOKEN_SECRET: ${SERVICE_PASSWORD_64_TOKEN}
       PUBLIC_URL: ${NUCLEUS_URL:-https://api.hexolium.xyz}
       ALLOWED_REDIRECTS: ${LATTICE_URL:-https://hexolium.xyz}/api/session/callback
@@ -40,3 +59,6 @@ services:
       timeout: 5s
       retries: 4
       start_period: 20s
+
+volumes:
+  database:
