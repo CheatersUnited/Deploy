@@ -1,0 +1,7 @@
+**/.git
+**/.env
+**/*.key
+**/node_modules
+**/.nuxt
+**/.output
+**/dist

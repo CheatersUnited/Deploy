@@ -1,0 +1,12 @@
+[submodule "Hexolium"]
+	path = Hexolium
+	url = ../Hexolium.git
+	branch = main
+[submodule "Nucleus"]
+	path = Nucleus
+	url = ../Nucleus.git
+	branch = main
+[submodule "Lattice"]
+	path = Lattice
+	url = ../Lattice.git
+	branch = main
