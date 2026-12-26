@@ -32,6 +32,14 @@ A login provider without an id and a secret is not offered. Nucleus creates and 
 
 After signing in for the first time, open the terminal of the `nucleus` container and run `nucleus promote <name>` to become a moderator.
 
+## Cloudflare
+
+Nucleus recognizes visitors behind Cloudflare without a setting. In Cloudflare:
+
+- Set the encryption mode under **SSL/TLS** to **Full (strict)**. **Flexible** leads to endless redirects.
+- Set both DNS records to **DNS only** until Coolify has received its certificates, then switch them to **Proxied**.
+- Do not use Bot Fight Mode or challenges for `api.hexolium.xyz`. Hexolium and Lattice are not browsers and cannot solve them.
+
 ## Database
 
 PostgreSQL runs in the same stack and keeps its data in the volume `database`, which survives new deployments. Deleting the resource together with its volumes deletes all accounts.
