@@ -17,7 +17,7 @@ No container publishes a port. The Coolify proxy reaches Nucleus on port 8080 an
 3. In the same project and on the same destination, add this repository as a resource with the build pack **Docker Compose** and the file `/compose.yaml`.
 4. Under **Advanced**, set **Git > Submodules** to **Clone submodules** and **Docker compose > Predefined network** to **Connect to predefined network**. The second setting lets Nucleus reach the database.
 5. Set the domains: `https://api.hexolium.xyz:8080` for `nucleus` and `https://hexolium.xyz:3000` for `lattice`. The number is the port inside the container, visitors do not see it.
-6. Fill in the environment variables and deploy.
+6. Fill in the environment variables and deploy. `.env.example` lists all of them except `SERVICE_PASSWORD_64_TOKEN`, which Coolify generates.
 
 | Variable | Value |
 | --- | --- |
