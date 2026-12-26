@@ -52,7 +52,6 @@ services:
     environment:
       NUXT_NUCLEUS_URL: ${NUCLEUS_URL:-https://api.hexolium.xyz}
       NUXT_PUBLIC_SITE_URL: ${LATTICE_URL:-https://hexolium.xyz}
-      NUXT_GITHUB_REPOSITORY: ${RELEASE_REPOSITORY:-CheatersUnited/Hexolium}
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/icon.png"]
       interval: 15s
